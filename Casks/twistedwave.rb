@@ -1,11 +1,13 @@
 cask "twistedwave" do
   version :latest
   sha256 :no_check
-  
+
   url "https://twistedwave.com/download/TwistedWave.dmg"
   name "TwistedWave"
   desc "Audio editor"
   homepage "https://twistedwave.com/"
+
+  depends_on :macos
 
   app "TwistedWave.app"
 
