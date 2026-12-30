@@ -4,22 +4,16 @@ Some cask formulae of pro audio software.
 
 
 > [!CAUTION]
-> Formulae has mainly tested against Monterey (macos 12.7.4 and macos 12.7.5) only
-> and Sequoia 15.5 (from Jun22 2025)
-> Homebrew 6.0.22 last verison supported; Homebrew 7 breaks pre/postflight block and no replacement as of now
+> Formulae tested against Golden Gate (macos 27.3) only
 
-This tap supports both online (`/Cask/Web`) and private copies (`/Cask/Prv`).
-As many installers are downloadable only after purchase, `/Cask/Prv` formulae intend to support these install.
+Formule that are intended for private downloaded installer copies are labled as `formula-name@prv[version]`, intending to support installers that are downloadable only after purchase or requires login.
 
-See documentation here (outdated): [notion.so page](https://resonative.notion.site/homebrew-proaudio-Documentation-08dabd377f5e4f5d844b600fbf64ce0e?pvs=74)
-
-
-## /Cask/Prv
+## Using @prv Formulae
 
 ### Requirements
 * Your own HTTP server serving your installer archive (e.g. Lighttpd with mod_dirlisting)
-* Folder structure mirroring what is inside of [`/Cask/Prv`], 
-  - example: `http://my-downloaded-installers.lan/[a-z]/cask-formula-name/v{#version}/filename_as_downloaded.zip`
+* Sorted with folder structure below: 
+  `http://my-http-server.lan/[a-z]/cask-name/v{#version}/filename_as_downloaded.zip`
 
 
 ### Configuration:
@@ -37,7 +31,9 @@ This command will create json file under `#{HOMEBREW_PREFIX}/etc/resonative/home
 }
 ```
 
+## "Unmaintained" folder
+These are casks currently working but will either be updated or removed.
 
-## How do I install these formulae?
+## How do I install these formulae/use the tap?
 
 See [official documentation](https://docs.brew.sh/Taps)
