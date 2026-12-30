@@ -1,15 +1,13 @@
 cask "xln-online-installer" do
-  version "4.4.0,9"
+  version :latest
   sha256 :no_check
 
   # need function to rewrite this url redirect, by default it redirects to url with space and curl will return bad uri error
-  url "https://xlnaudio.s3.amazonaws.com/products/XLN%20Online%20Installer/#{version.csv.first.dots_to_underscores}%20Release#{version.csv.second}/downloadables/XLN%20Online%20Installer.dmg",
-      verified: "xlnaudio.s3.amazonaws.com/"
+  #url "https://xlnaudio.s3.amazonaws.com/products/XLN%20Online%20Installer/#{version.csv.first.dots_to_underscores}%20Release#{version.csv.second}/downloadables/XLN%20Online%20Installer.dmg"
+  url "https://www.xlnaudio.com/api/download/96"
   name "XLN Online Installer"
   desc "XLN Audio plugins manager"
   homepage "https://www.xlnaudio.com/install"
-
-  auto_updates true
 
   installer manual: "XLN Online Installer.app"
 

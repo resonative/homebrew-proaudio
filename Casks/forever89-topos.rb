@@ -13,6 +13,7 @@ cask "forever89-topos" do
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "Topos_v#{version.dots_to_underscores}_Mac.pkg"
 
