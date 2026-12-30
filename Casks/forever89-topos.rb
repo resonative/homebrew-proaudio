@@ -7,6 +7,11 @@ cask "forever89-topos" do
   desc "Saturation and amp simulation"
   homepage "https://forever89.studio/topos/"
 
+  livecheck do
+    url "https://forever89.studio/downloads"
+    regex(/.*?Topos[._-]v(\d+(?:[._]\d+)+)_Mac\.zip/i)
+  end
+
   auto_updates false
 
   pkg "Topos_v#{version.dots_to_underscores}_Mac.pkg"
