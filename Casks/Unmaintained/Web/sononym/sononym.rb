@@ -1,13 +1,13 @@
 cask "sononym" do
-  version "1.6.11"
+  version "1.6.18"
 
   on_arm do
-    sha256 "bfd4f0aa56be3c337ab7b53e0e8074bc60c9ee0326d9cf63fb791408f3f4d7bb"
+    sha256 "898c0df23ae97abfc9d2bd715c0391a135ba7834479939f33c5d7795241f73a8"
 
     url "https://www.sononym.net/download/Sononym-#{version}-arm64.dmg"
   end
   on_intel do
-    sha256 "11d89c7a399dd1a73bf38b4890ea72cad16c497967632b623703cd5d91763e43"
+    sha256 "e37a8df5648c51c1b5cd693b36a2c427f5a3b7dd609716fe4a30c2c1422ba477"
 
     url "https://www.sononym.net/download/Sononym-#{version}.dmg"
   end
@@ -16,7 +16,13 @@ cask "sononym" do
   desc "Audio sample manager"
   homepage "https://www.sononym.net/"
 
+  livecheck do
+    url "https://www.sononym.net/download/"
+    regex(/href=.*?Sononym[._-](\d+(?:\.\d+)+).*?\.dmg/i)
+  end
+
   auto_updates false
+  depends_on :macos
 
   app "Sononym.app"
 
