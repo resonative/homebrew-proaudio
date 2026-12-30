@@ -7,7 +7,13 @@ cask "kards" do
   desc "Video test card"
   homepage "https://alteka.solutions/kards"
 
+  livecheck do
+    url "https://github.com/Alteka/Kards/"
+    strategy :github_latest
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "Kards-#{version}-mac-universal.pkg"
 
