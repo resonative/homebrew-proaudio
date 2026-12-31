@@ -1,6 +1,6 @@
 cask "devious-machines-software-manager" do
-  version "1.2.9"
-  sha256 "b1592cb17d44c8e7e1f816c6e67f156c91254d89d5b339dd324dbb3586b063aa"
+  version "1.4.0"
+  sha256 "aa5565a2a6ec21ef37666b5038813819267da568240b7e2479c1b77bbbc706a0"
 
   url "https://deviousmachines.com/dm_builds/dmsm/Devious%20Machines%20Software%20Manager%20v#{version}%20Mac.dmg"
   name "Devious Machines Software Manager"
@@ -8,10 +8,12 @@ cask "devious-machines-software-manager" do
   homepage "https://deviousmachines.com/downloads/"
 
   livecheck do
-    cask "devious-machines-software-manager" # improve this next version
+    url "https://deviousmachines.com/downloads/"
+    regex(/href=.*?Manager\s+v?(\d+(?:.\d+)*)\s+Mac\.dmg/i)
   end
 
-  auto_updates false
+  auto_updates true
+  depends_on :macos
 
   app "Devious Machines Software Manager.app"
 
