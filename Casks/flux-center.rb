@@ -7,6 +7,13 @@ cask "flux-center" do
   desc "Plugin installer for FLUX:: Audio products"
   homepage "https://www.flux.audio/download/"
 
+  livecheck do
+    url "https://www.flux.audio/download/"
+    regex(/FluxCenter_Macosx_Installer_%28((\d+(?:\.\d+)+)_\d+)%29\.dmg/i)
+  end
+
+  depends_on :macos
+
   app "FluxCenter.app"
 
   uninstall quit: "audio.flux.FluxCenter.app"
