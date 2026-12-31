@@ -1,14 +1,19 @@
 cask "grid-editor" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.6.7"
-  sha256 arm:   "f343c67c3307f20822226088f2b511dc6a1f9b5ba9cc9c09614526256c813a39",
-         intel: "783169cb7cf1efe037ae8298f0e00d5ccc609b63c3f67397ceb0a843159c3f80"
+  version "1.8.1"
+  sha256 arm:   "da39aacd9c7fe2fd88f3a391b647833222c3b63d4da151af3214fec8132cc161",
+         intel: "2bde6ce32c430b25c7b6c096672fd179a3aa6aa547672ba2911cdc6b765e5fe1"
 
   url "https://github.com/intechstudio/grid-editor/releases/download/v#{version}/grid-editor-macos-#{version}-#{arch}.dmg"
   name "Grid Editor"
   desc "Editor and manager for Intech modular midi controller"
   homepage "https://github.com/intechstudio/grid-editor"
+
+  livecheck do
+    url "https://github.com/intechstudio/grid-editor/"
+    strategy :github_latest
+  end
 
   app "Grid Editor.app"
 
