@@ -2,12 +2,12 @@ cask "uvi-portal" do
   version :latest
   sha256 :no_check
 
-  url "https://www.uvi.net/dl-portal.php?p=mac"
+  url "https://www.uvi.net/download-portal/mac"
   name "UVI Portal"
   desc "UVI software manager"
   homepage "https://www.uvi.net/uvi-portal"
 
-  auto_updates true
+  depends_on :macos
 
   pkg "UVI Portal.pkg"
 

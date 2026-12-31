@@ -1,13 +1,13 @@
 cask "klevgrand-helper" do
-  version "1.0.12"
-  sha256 "61a238b52572236733a896a27bfd3274db74d2d915aee3e1de0cb95fa6e29d76"
+  version :latest
+  sha256 :no_check
 
-  url "https://publicdata.b-cdn.net/Klevgrand_Helper_#{version.dots_to_underscores}.dmg"
+  url "https://klevgrand.com/api/downloads/helper/macOS"
   name "Klevgrand Helper"
   desc "Klevgrand plugins install manager"
   homepage "https://klevgrand.com/helper"
 
-  auto_updates true
+  depends_on :macos
 
   app "Klevgrand Helper.app"
 

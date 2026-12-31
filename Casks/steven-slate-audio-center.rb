@@ -1,12 +1,13 @@
-cask "slate-audio-center" do
+cask "steven-slate-audio-center" do
   version :latest
   sha256 :no_check
 
-  url "http://sac.slateaudio.com/mac",
-      verified: "sac.slateaudio.com/"
+  url "http://sac.slateaudio.com/mac"
   name "Slate Audio Center"
   desc "Steven Slate Audio software manager"
   homepage "https://stevenslateaudio.com/"
+
+  depends_on :macos
 
   app "Steven Slate Audio Center.app"
 
