@@ -1,4 +1,4 @@
-cask "madrona-labs-virta" do
+cask "madronalabs-virta" do
   version "1.9.5"
   sha256 "6ea6b380c6446712099e53e302a0643dc47b4686100570c58340bba0f90ecf4c"
 

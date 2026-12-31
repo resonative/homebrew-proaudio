@@ -1,4 +1,4 @@
-cask "madrona-labs-sumu" do
+cask "madronalabs-sumu" do
   version "1.3.0"
   sha256 "20106917e9af7c9bec453713671ab8599ee768f94c7d8cea481e7688f8516fb4"
 

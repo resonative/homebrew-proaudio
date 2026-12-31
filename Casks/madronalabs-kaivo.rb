@@ -1,4 +1,4 @@
-cask "madrona-labs-kaivo" do
+cask "madronalabs-kaivo" do
   version "1.9.5"
   sha256 "807cd3a3c612a4d2d70f7e40ee4e43316906409a9528b6af78e48d8af43b0d71"
 

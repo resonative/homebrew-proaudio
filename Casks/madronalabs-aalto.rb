@@ -1,4 +1,4 @@
-cask "madrona-labs-aalto" do
+cask "madronalabs-aalto" do
   version "2.0.3"
   sha256 "22e123d09cbb5f59ce028ed9b574b8b854daf9c3cd3d7623cd8e1c68c3603b80"
 
