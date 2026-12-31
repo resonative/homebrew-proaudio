@@ -7,6 +7,8 @@ cask "reason-companion" do
   desc "Reason Studios software manager"
   homepage "https://www.reasonstudios.com/download-reason-companion"
 
+  depends_on :macos
+
   app "Reason Companion.app"
 
   uninstall quit:   "com.reasonstudios.nautilus",

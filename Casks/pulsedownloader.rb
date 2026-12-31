@@ -1,26 +1,18 @@
 cask "pulsedownloader" do
-  on_arm do
-    version "40.4.26"
-    sha256 "41b4a294808a3e749ad2c8c94c10faed24930a1b8f25da67ddb84ae1c4610261"
+  arch arm: "arm64", intel: "x64"
+  
+  version :latest
+  sha256 :no_check
 
-    url "https://pulse-client.nyc3.digitaloceanspaces.com/dist/Pulse-#{version}-arm64.dmg",
-        verified: "digitaloceanspaces.com/"
-  end
-  on_intel do
-    version "40.4.26"
-    sha256 "3269acdf728d439733630c62c1f5404a4082ee70ca948c19af724bdbaa03c38c"
-
-    url "https://pulse-client.nyc3.digitaloceanspaces.com/dist/Pulse-#{version}.dmg",
-        verified: "digitaloceanspaces.com/"
-  end
-
+  url "https://api.pulsedownloader.com/api/v1/utils/pulse-client-download/mac-#{arch}"
   name "Pulse Downloader"
   desc "Audio product downloader"
   homepage "https://pulsedownloader.com/"
 
-  auto_updates true
+  depends_on :macos
 
-  app "Pulse.app"
+  # homebrew-cask/pulse also named "Pulse.app", renamed to avoid conflict
+  app "Pulse.app", target: "Pulse Downloader.app"
 
   uninstall quit:   [
               "com.pulsedownloader.client",
