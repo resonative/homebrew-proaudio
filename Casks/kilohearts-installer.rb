@@ -7,16 +7,14 @@ cask "kilohearts-installer" do
   desc "Plugin installer for Kilohearts products"
   homepage "https://kilohearts.com/download"
 
-  artifact "Kilohearts Installer.app", target: "/Library/Application Support/Kilohearts/Kilohearts Installer.app"
+  depends_on :macos
 
-  postflight do
-    system_command "ln",
-    args: [
-      "-s",
-      "/Library/Application Support/Kilohearts/Kilohearts Installer.app",
-      "/Applications/Kilohearts Installer.app"
-    ],
-    sudo: false
+  app "Kilohearts Installer.app", target: "/Library/Application Support/Kilohearts/Kilohearts Installer.app"
+
+  postflight_steps do
+    symlink "/Library/Application Support/Kilohearts/Kilohearts Installer.app",
+            "/Applications/Kilohearts Installer.app",
+            source_base: :absolute
   end
 
   uninstall quit:   "com.kiloHearts.Installer",
