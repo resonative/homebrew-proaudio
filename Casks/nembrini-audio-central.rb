@@ -2,11 +2,12 @@ cask "nembrini-audio-central" do
   version :latest
   sha256 :no_check
 
-  url "https://nembriniaudiodownload.blob.core.windows.net/installer/Central/Nembrini_Audio_Central_Mac.zip",
-      verified: "nembriniaudiodownload.blob.core.windows.net/"
+  url "https://download.nembriniaudio.net/installer/Central/Nembrini_Audio_Central_Mac.zip"
   name "Nembrini Audio Cental"
   desc "Nembrini Audio product manager"
   homepage "https://www.nembriniaudio.com/pages/nembrini-audio-central"
+
+  depends_on :macos
 
   pkg "Nembrini Audio Central.pkg"
 
