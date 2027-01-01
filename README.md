@@ -43,7 +43,7 @@ Different vendor handles major plug-in versions differently. Some completely rel
 
 | Old ver name     | old ver no. | New ver name            | New ver no.         |
 | ---------------  | ----------  | ----------------------- | ------------------- |
-| tal-sampler.vst3 | 4.9.5       | tal-sampler.vst3 (same) | 5.0.3 (conituing)   |
+| tal-sampler.vst3 | 4.9.5       | tal-sampler.vst3 (same) | 5.0.3 (continuing)  |
 | aalto.vst3       | 1.9.5       | aalto2.vst3 (diff)      | 2.0.3 (continuing)  |
 | soothe2.vst3     | 1.3.3       | sooth3.vst3 (diff)      | 1.1.2 (restarted)   |  
 
