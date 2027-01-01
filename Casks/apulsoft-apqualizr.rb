@@ -1,13 +1,19 @@
 cask "apulsoft-apqualizr" do
-  version "2.7.7"
-  sha256 "0341c8ee1e13734ae933c4077f35398b2d57fd09a7566ec2d50bf39fb5f27a28"
+  version "2.7.8"
+  sha256 "0744e33a7756cd1554fb21439edc582e3843767e8cb205ed70f4887e47105e37"
 
   url "https://apulsoft.ch/apqualizr2/apqualizr2-mac-#{version.dots_to_hyphens}.pkg"
   name "apulSoft apQualizr2"
   desc "Modular equalizer"
   homepage "https://apulsoft.ch/apqualizr2/"
 
+  livecheck do
+    url "https://apulsoft.ch/fxbundle/"
+    regex(/href=.*?apqualizr2-mac-(\d+(?:-\d+)+)\.pkg/i)
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "apqualizr2-mac-#{version.dots_to_hyphens}.pkg"
 

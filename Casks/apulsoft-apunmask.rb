@@ -1,13 +1,19 @@
 cask "apulsoft-apunmask" do
-  version "1.0.6"
-  sha256 "9b4fd1b2fcb7fe3ac1386e1c486e1cbc06c40cefb291be13504a51f1d66743a1"
+  version "1.0.8"
+  sha256 "12e66f9537cd067ac1c0eeadf12247a8d2b3f6675c90e119a05ba45ce78e456b"
 
   url "https://apulsoft.ch/apunmask/apunmask-mac-#{version.dots_to_hyphens}.pkg"
   name "apulSoft apUnmask"
   desc "Psychoacoustic mastering plugin"
   homepage "https://apulsoft.ch/apunmask/"
 
+  livecheck do
+    url "https://apulsoft.ch/fxbundle/"
+    regex(/href=.*?apunmask-mac-(\d+(?:-\d+)+)\.pkg/i)
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "apunmask-mac-#{version.dots_to_hyphens}.pkg"
 

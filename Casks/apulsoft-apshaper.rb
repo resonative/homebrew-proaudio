@@ -7,7 +7,13 @@ cask "apulsoft-apshaper" do
   desc "Harmonic distortion"
   homepage "https://apulsoft.ch/apshaper/"
 
+  livecheck do
+    url "https://apulsoft.ch/fxbundle/"
+    regex(/href=.*?apshaper-mac-(\d+(?:-\d+)+)\.pkg/i)
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "apshaper-mac-#{version.dots_to_hyphens}.pkg"
 

@@ -1,13 +1,19 @@
 cask "apulsoft-aptrigga" do
-  version "3.7.4"
-  sha256 "fa30746150a40e01850786934c814262cd3cbae9d04e7063e7043cab052042a2"
+  version "3.7.5"
+  sha256 "9e1b1ec73512c85d5e27568e8d6053decd50f0029d1b6cbeb21a58e183864377"
 
   url "https://apulsoft.ch/aptrigga3/aptrigga3-mac-#{version.dots_to_hyphens}.pkg"
   name "apulSoft apTrigga3"
   desc "Real-time transient detection sample replacement trigger"
   homepage "https://apulsoft.ch/aptrigga3/"
 
+  livecheck do
+    url "https://apulsoft.ch/fxbundle/"
+    regex(/href=.*?aptrigga3-mac-(\d+(?:-\d+)+)\.pkg/i)
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "aptrigga3-mac-#{version.dots_to_hyphens}.pkg"
 
