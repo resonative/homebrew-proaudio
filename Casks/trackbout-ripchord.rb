@@ -7,6 +7,13 @@ cask "trackbout-ripchord" do
   desc "Chord sequencer"
   homepage "https://trackbout.com/"
 
+  livecheck do
+    url "https://trackbout.com/"
+    regex(/href=.*?Ripchord%20(\d+(?:\.\d+)+)\.zip/i)
+  end
+
+  depends_on :macos
+
   artifact "Ripchord #{version}/Mac/AU (for Logic only)/Ripchord.component", target: "/Library/Audio/Plug-Ins/Components/Ripchord.component"
   artifact "Ripchord #{version}/Mac/VST3/Ripchord.vst3", target: "/Library/Audio/Plug-Ins/VST3/Ripchord.vst3"
 
