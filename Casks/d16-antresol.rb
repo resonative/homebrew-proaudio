@@ -1,14 +1,19 @@
 cask "d16-antresol" do
-  version "1.3.2"
-  sha256 "47eb9f0b7113deb57899ce3771a98eee8bdd6fb5eaea67ca8fe10b6eac1ba0b3"
+  version "1.4.1"
+  sha256 "0d11d174c35bb3d8cc3be4aeb50d96acf7eb3fce567e885653d6cbeda31fe19e"
 
-  url "https://d16group.s3.amazonaws.com/installers/Antresol/Antresol-#{version}.dmg",
-      verified: "d16group.s3.amazonaws.com/"
+  url "https://cdn.d16.pl/installers/Antresol/Antresol-#{version}.dmg"
   name "D16 Group Antresol"
   desc "BBD stereo flanger"
   homepage "https://d16.pl/antresol"
 
+  livecheck do
+    url "https://d16.pl/downloads"
+    regex(%r{href=.*?Antresol/Antresol-(\d+(?:\.\d+)+)\.dmg})
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "Antresol - #{version}.pkg"
 
@@ -17,7 +22,6 @@ cask "d16-antresol" do
               "com.d16group.pkg.antresol-*",
             ],
             delete:  "~/Library/Caches/Antresol/"
-
 
   zap trash: "~/Library/Application Support/D16 Group/Antresol/"
   # Will erase user presets and activation

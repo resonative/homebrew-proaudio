@@ -2,13 +2,18 @@ cask "d16-decimort" do
   version "2.3.2"
   sha256 "bdd8597a745e49a78bfe40f59c46d1ab5dd600b989b6215ee516de50a7942d58"
 
-  url "https://d16group.s3.amazonaws.com/installers/Decimort2/Decimort2-#{version}.dmg",
-      verified: "d16group.s3.amazonaws.com/"
+  url "https://cdn.d16.pl/installers/Decimort2/Decimort2-#{version}.dmg"
   name "D16 Group Decimort 2"
   desc "Bit crusher"
   homepage "https://d16.pl/decimort2"
 
+  livecheck do
+    url "https://d16.pl/downloads"
+    regex(%r{href=.*?Decimort2/Decimort2-(\d+(?:\.\d+)+)\.dmg})
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "Decimort 2 - #{version}.pkg"
 

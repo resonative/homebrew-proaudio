@@ -1,14 +1,19 @@
 cask "d16-frontier" do
-  version "1.2.2"
-  sha256 "8ae792fa15e6653af303d29757293c527d96a2a6656f191216bada84e78cec80"
+  version "1.3.2"
+  sha256 "cca224544c3c16007a65202ae68829824d0a9acb0336920caced4f0ccc8d9245"
 
-  url "https://d16group.s3.amazonaws.com/installers/Frontier/Frontier-#{version}.dmg",
-      verified: "d16group.s3.amazonaws.com/"
+  url "https://cdn.d16.pl/installers/Frontier/Frontier-#{version}.dmg"
   name "D16 Group Frontier"
   desc "Adaptive limiter"
   homepage "https://d16.pl/frontier"
 
+  livecheck do
+    url "https://d16.pl/downloads"
+    regex(%r{href=.*?Frontier/Frontier-(\d+(?:\.\d+)+)\.dmg})
+  end
+
   auto_updates false
+  depends_on :macos
 
   pkg "Frontier - #{version}.pkg"
 
