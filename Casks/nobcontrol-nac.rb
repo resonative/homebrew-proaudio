@@ -1,17 +1,15 @@
 cask "nobcontrol-nac" do
-  version "0.6.3"
+  version "0.6.5"
 
   on_arm do
-    sha256 "4d30b2e3dddf01b8e8ad374cac9cf663a57963de83cb6257c962797d5f277049"
+    sha256 "790c70d2d7bce6b173830c11dd39fc6be4ae561b72fe0f1031b3de7d323c417e"
 
-    url "https://github.com/nobcontrol/nac/releases/download/v#{version}/nAc-#{version}-arm64.dmg",
-        verified: "github.com/nobcontrol/nac/"
+    url "https://github.com/nobcontrol/nac/releases/download/v#{version}/nAc-#{version}-arm64.dmg"
   end
   on_intel do
-    sha256 "8d3ec250eb4c49a82904096f039f6faf5ada1a3bf4c09f9122032f0445a92ef1"
+    sha256 "e973aba98a134d69ed6d357dc8fcb735c707fb705ba9f8f8bdb4fb7448cc2f18"
 
-    url "https://github.com/nobcontrol/nac/releases/download/v#{version}/nAc-#{version}.dmg",
-        verified: "github.com/nobcontrol/nac/"
+    url "https://github.com/nobcontrol/nac/releases/download/v#{version}/nAc-#{version}.dmg"
   end
 
   name "nOb Assignment center"
@@ -19,10 +17,12 @@ cask "nobcontrol-nac" do
   homepage "https://www.nobcontrol.com/nac"
 
   livecheck do
-    cask "nobcontrol-nac"
+    url "https://github.com/nobcontrol/nac/"
+    strategy :github_latest
   end
 
   auto_updates false
+  depends_on :macos
 
   app "nAc.app"
 
