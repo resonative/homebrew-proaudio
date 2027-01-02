@@ -1,15 +1,21 @@
 cask "gig-performer" do
-  version "5.2.2"
-  sha256 "0a0071b7ee7fc7c78586681b076bab0fb1bb1380f6c95455103c82f0097abcdb"
+  version "5.4.2"
+  sha256 "1bb1ffc3d7d6f48c008558b0ebb3a35f66def3a318fe61052b49bf9fc07fe29e"
 
   url "https://files.gigperformer.com/GP5Pro/GigPerformer5-Universal-#{version}.dmg"
   name "Gig Performer"
   desc "Live Performance Audio Plugin Host"
   homepage "https://gigperformer.com/"
 
-  auto_updates true
+  livecheck do
+    url "https://gigperformer.com/download-requested"
+    regex(/Current version:\s+(\d+(?:\.\d+)+)/i)
+  end
 
-  pkg "Gig Performer #{version}.pkg",
+  auto_updates true
+  depends_on :macos
+
+  pkg "GigPerformer5 #{version}.pkg",
       choices: [
         {
           "choiceIdentifier" => "installer_choice_2", # LostIn70s
@@ -17,17 +23,17 @@ cask "gig-performer" do
           "attributeSetting" => 0,
         },
         {
-          "choiceIdentifier" => "installer_choice_4", # TH-U for Gig Performer 1.4.25 Mac
+          "choiceIdentifier" => "installer_choice_4", # SynthMasterPlayerContentGP
           "choiceAttribute"  => "selected",
           "attributeSetting" => 0,
         },
         {
-          "choiceIdentifier" => "installer_choice_5", # SynthMasterPlayerContentGP
+          "choiceIdentifier" => "installer_choice_5", # SynthMasterPlayerVST3
           "choiceAttribute"  => "selected",
           "attributeSetting" => 0,
         },
         {
-          "choiceIdentifier" => "installer_choice_6", # SynthMasterPlayerVST3
+          "choiceIdentifier" => "installer_choice_6", # THUGigPerformer
           "choiceAttribute"  => "selected",
           "attributeSetting" => 0,
         },
