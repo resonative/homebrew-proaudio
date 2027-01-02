@@ -8,10 +8,12 @@ cask "dmgaudio-essence" do
   homepage "https://dmgaudio.com/essence"
 
   livecheck do
-    cask "dmgaudio-essence"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?EssenceMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "EssenceMac_v#{version}.pkg"
 

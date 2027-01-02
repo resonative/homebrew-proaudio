@@ -8,10 +8,12 @@ cask "dmgaudio-compassion" do
   homepage "https://dmgaudio.com/compassion"
 
   livecheck do
-    cask "dmgaudio-compassion"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?CompassionMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "CompassionMac_v#{version}.pkg"
 

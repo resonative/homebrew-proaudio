@@ -8,10 +8,12 @@ cask "dmgaudio-equick" do
   homepage "https://dmgaudio.com/equick"
 
   livecheck do
-    cask "dmgaudio-equick"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?EQuickMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "EQuickMac_v#{version}.pkg"
 

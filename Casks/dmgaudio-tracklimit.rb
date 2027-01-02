@@ -8,10 +8,12 @@ cask "dmgaudio-tracklimit" do
   homepage "https://dmgaudio.com/tracklimit"
 
   livecheck do
-    cask "dmgaudio-tracklimit"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?TrackLimitMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "TrackLimitMac_v#{version}.pkg"
 

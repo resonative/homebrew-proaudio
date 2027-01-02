@@ -8,10 +8,12 @@ cask "dmgaudio-trackmeter" do
   homepage "https://dmgaudio.com/trackmeter"
 
   livecheck do
-    cask "dmgaudio-trackmeter"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?TrackMeterMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "TrackMeterMac_v#{version}.pkg"
 

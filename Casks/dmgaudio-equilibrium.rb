@@ -8,10 +8,12 @@ cask "dmgaudio-equilibrium" do
   homepage "https://dmgaudio.com/equilibrium"
 
   livecheck do
-    cask "dmgaudio-equilibrium"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?EQuilibriumMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "EQuilibriumMac_v#{version}.pkg"
 

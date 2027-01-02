@@ -8,10 +8,12 @@ cask "dmgaudio-pitchfunk" do
   homepage "https://dmgaudio.com/pitchfunk"
 
   livecheck do
-    cask "dmgaudio-pitchfunk"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?PitchFunkMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "PitchFunkMac_v#{version}.pkg"
 

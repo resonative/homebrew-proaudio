@@ -8,10 +8,12 @@ cask "dmgaudio-dualism" do
   homepage "https://dmgaudio.com/dualism"
 
   livecheck do
-    cask "dmgaudio-dualism"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?DualismMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "DualismMac_v#{version}.pkg"
 

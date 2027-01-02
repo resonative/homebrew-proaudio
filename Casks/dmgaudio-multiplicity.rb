@@ -8,10 +8,12 @@ cask "dmgaudio-multiplicity" do
   homepage "https://dmgaudio.com/multiplicity"
 
   livecheck do
-    cask "dmgaudio-multiplicity"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?MultiplicityMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "MultiplicityMac_v#{version}.pkg"
 

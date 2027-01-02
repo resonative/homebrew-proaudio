@@ -8,10 +8,12 @@ cask "dmgaudio-expurgate" do
   homepage "https://dmgaudio.com/expurgate"
 
   livecheck do
-    cask "dmgaudio-expurgate"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?ExpurgateMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "ExpurgateMac_v#{version}.pkg"
 

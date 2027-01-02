@@ -8,10 +8,12 @@ cask "dmgaudio-equality" do
   homepage "https://dmgaudio.com/equality"
 
   livecheck do
-    cask "dmgaudio-equality"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?EQualityMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "EQualityMac_v#{version}.pkg"
 

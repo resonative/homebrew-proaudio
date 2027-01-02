@@ -8,10 +8,12 @@ cask "dmgaudio-trackds" do
   homepage "https://dmgaudio.com/trackds"
 
   livecheck do
-    cask "dmgaudio-trackds"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?TrackDSMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "TrackDSMac_v#{version}.pkg"
 

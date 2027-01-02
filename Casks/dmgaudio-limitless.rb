@@ -8,10 +8,12 @@ cask "dmgaudio-limitless" do
   homepage "https://dmgaudio.com/limitless"
 
   livecheck do
-    cask "dmgaudio-limitless"
+    url "https://dmgaudio.com/downloads.php"
+    regex(/href=.*?LimitlessMac_v?(\d+(?:\.\d+)+).*?\.zip/i)
   end
 
   auto_updates false
+  depends_on :macos
 
   pkg "LimitlessMac_v#{version}.pkg"
 
